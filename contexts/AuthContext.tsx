@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { User, Turno } from '@/types';
 import {
   getCurrentUser,
@@ -158,10 +158,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   // Sincronizar turno desde localStorage
-  const syncTurno = () => {
+  const syncTurno = useCallback(() => {
     const currentTurno = getCurrentTurno();
     setTurno(currentTurno);
-  };
+  }, []);
 
   const value: AuthContextType = {
     user,

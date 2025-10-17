@@ -17,9 +17,11 @@ export default function CierreTurnoPage() {
   const [isClosing, setIsClosing] = useState(false);
 
   // Sincronizar el turno al cargar la página para asegurar que tenemos los datos más recientes
+  // Solo se ejecuta una vez al montar el componente
   useEffect(() => {
     syncTurno();
-  }, [syncTurno]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCerrarTurno = async () => {
     setIsClosing(true);
