@@ -24,7 +24,7 @@ export default function LoginPage() {
       if (isAdmin) {
         router.push('/admin/dashboard');
       } else {
-        router.push('/portero/dashboard');
+        router.push('/empleado/dashboard');
       }
     }
   }, [isAuthenticated, isAdmin, router]);
@@ -111,9 +111,9 @@ export default function LoginPage() {
                 <p>Contraseña: admin123</p>
               </div>
               <div className="bg-gray-50 p-3 rounded">
-                <p className="font-medium text-gray-700">Portero:</p>
+                <p className="font-medium text-gray-700">Empleado:</p>
                 <p>Email: juan@parking.com</p>
-                <p>Contraseña: portero123</p>
+                <p>Contraseña: empleado123</p>
               </div>
             </div>
           </div>

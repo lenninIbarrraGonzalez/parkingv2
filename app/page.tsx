@@ -13,7 +13,7 @@ export default function Home() {
       if (isAdmin) {
         router.push('/admin/dashboard');
       } else {
-        router.push('/portero/dashboard');
+        router.push('/empleado/dashboard');
       }
     } else {
       router.push('/login');

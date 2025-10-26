@@ -20,7 +20,7 @@ export function Navbar() {
             </div>
             <div className="ml-6">
               <span className="text-sm text-gray-600">
-                {isAdmin ? 'Panel de Administrador' : 'Panel de Portero'}
+                {isAdmin ? 'Panel de Administrador' : 'Panel de Empleado'}
               </span>
             </div>
           </div>

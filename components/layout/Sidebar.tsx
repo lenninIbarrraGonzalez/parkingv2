@@ -28,6 +28,20 @@ const adminNavItems: NavItem[] = [
     ),
   },
   {
+    name: 'Empleados',
+    href: '/admin/empleados',
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
+    ),
+  },
+  {
     name: 'Reportes',
     href: '/admin/reportes',
     icon: (
@@ -91,10 +105,10 @@ const adminNavItems: NavItem[] = [
   },
 ];
 
-const porteroNavItems: NavItem[] = [
+const empleadoNavItems: NavItem[] = [
   {
     name: 'Dashboard',
-    href: '/portero/dashboard',
+    href: '/empleado/dashboard',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -108,7 +122,7 @@ const porteroNavItems: NavItem[] = [
   },
   {
     name: 'Entrada',
-    href: '/portero/entrada',
+    href: '/empleado/entrada',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -122,7 +136,7 @@ const porteroNavItems: NavItem[] = [
   },
   {
     name: 'Salida',
-    href: '/portero/salida',
+    href: '/empleado/salida',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -136,7 +150,7 @@ const porteroNavItems: NavItem[] = [
   },
   {
     name: 'Mensualidades',
-    href: '/portero/mensualidades',
+    href: '/empleado/mensualidades',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -150,7 +164,7 @@ const porteroNavItems: NavItem[] = [
   },
   {
     name: 'Cierre de Turno',
-    href: '/portero/cierre-turno',
+    href: '/empleado/cierre-turno',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -168,7 +182,7 @@ export function Sidebar() {
   const pathname = usePathname();
   const { isAdmin } = useAuth();
 
-  const navItems = isAdmin ? adminNavItems : porteroNavItems;
+  const navItems = isAdmin ? adminNavItems : empleadoNavItems;
 
   return (
     <aside className="w-64 bg-white shadow-md border-r border-gray-200 min-h-screen">

@@ -6,23 +6,23 @@ import { useEffect } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Sidebar } from '@/components/layout/Sidebar';
 
-export default function PorteroLayout({
+export default function EmpleadoLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isPortero } = useAuth();
+  const { isAuthenticated, isEmpleado } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!isAuthenticated) {
       router.push('/login');
-    } else if (!isPortero) {
+    } else if (!isEmpleado) {
       router.push('/admin/dashboard');
     }
-  }, [isAuthenticated, isPortero, router]);
+  }, [isAuthenticated, isEmpleado, router]);
 
-  if (!isAuthenticated || !isPortero) {
+  if (!isAuthenticated || !isEmpleado) {
     return null;
   }
 

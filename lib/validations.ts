@@ -221,6 +221,67 @@ export function validateTarifa(data: {
 }
 
 // ==========================================
+// VALIDACIÓN DE USUARIO
+// ==========================================
+export function validateUser(data: {
+  nombre: string;
+  email: string;
+  password: string;
+  rol: string;
+}): ValidationResult {
+  const errors: ValidationError[] = [];
+
+  // Validar nombre
+  if (!data.nombre || data.nombre.trim() === '') {
+    errors.push({
+      field: 'nombre',
+      message: 'El nombre es obligatorio',
+    });
+  } else if (data.nombre.trim().length < 3) {
+    errors.push({
+      field: 'nombre',
+      message: 'El nombre debe tener al menos 3 caracteres',
+    });
+  }
+
+  // Validar email
+  if (!data.email || data.email.trim() === '') {
+    errors.push({
+      field: 'email',
+      message: 'El email es obligatorio',
+    });
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    errors.push({
+      field: 'email',
+      message: 'El email no es válido',
+    });
+  }
+
+  // Validar password
+  if (!data.password || data.password.trim() === '') {
+    errors.push({
+      field: 'password',
+      message: 'La contraseña es obligatoria',
+    });
+  } else if (data.password.length < 6) {
+    errors.push({
+      field: 'password',
+      message: 'La contraseña debe tener al menos 6 caracteres',
+    });
+  }
+
+  // Validar rol
+  if (!data.rol || (data.rol !== 'admin' && data.rol !== 'empleado')) {
+    errors.push({
+      field: 'rol',
+      message: 'El rol debe ser admin o empleado',
+    });
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+// ==========================================
 // VALIDACIÓN DE LOGIN
 // ==========================================
 export function validateLogin(data: {

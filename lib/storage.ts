@@ -95,27 +95,69 @@ const DEFAULT_USERS: User[] = [
     id: generateId('user'),
     nombre: 'Juan Portero',
     email: 'juan@parking.com',
-    password: 'portero123',
-    rol: 'portero',
+    password: 'empleado123',
+    rol: 'empleado',
     activo: true,
     createdAt: getCurrentISOString(),
   },
   {
     id: generateId('user'),
-    nombre: 'María Portero',
+    nombre: 'María García',
     email: 'maria@parking.com',
-    password: 'portero123',
-    rol: 'portero',
+    password: 'empleado123',
+    rol: 'empleado',
     activo: true,
     createdAt: getCurrentISOString(),
   },
 ];
 
 // ==========================================
+// MIGRACIÓN DE DATOS
+// ==========================================
+interface LegacyUser extends Omit<User, 'rol'> {
+  rol: 'admin' | 'empleado' | 'portero';
+}
+
+function migratePorteroToEmpleado(): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    // Migrar usuarios
+    const usersData = localStorage.getItem(STORAGE_KEYS.USERS);
+    if (usersData) {
+      const users = JSON.parse(usersData) as LegacyUser[];
+      const migratedUsers: User[] = users.map((user) => ({
+        ...user,
+        rol: user.rol === 'portero' ? 'empleado' : user.rol,
+      }));
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(migratedUsers));
+    }
+
+    // Migrar usuario actual
+    const currentUserData = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    if (currentUserData) {
+      const currentUser = JSON.parse(currentUserData) as LegacyUser;
+      if (currentUser && currentUser.rol === 'portero') {
+        const migratedUser: User = {
+          ...currentUser,
+          rol: 'empleado',
+        };
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(migratedUser));
+      }
+    }
+  } catch (error) {
+    console.error('Error migrando datos:', error);
+  }
+}
+
+// ==========================================
 // INICIALIZAR DATOS
 // ==========================================
 export function initializeStorage(): void {
   if (typeof window === 'undefined') return;
+
+  // Ejecutar migración de portero a empleado
+  migratePorteroToEmpleado();
 
   // Inicializar usuarios si no existen
   if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
@@ -185,6 +227,30 @@ export function saveUsers(users: User[]): void {
 export function getUserById(id: string): User | undefined {
   const users = getUsers();
   return users.find(user => user.id === id);
+}
+
+export function addUser(user: User): void {
+  const users = getUsers();
+  users.push(user);
+  saveUsers(users);
+}
+
+export function updateUser(id: string, updates: Partial<User>): void {
+  const users = getUsers();
+  const index = users.findIndex(u => u.id === id);
+  if (index !== -1) {
+    users[index] = { ...users[index], ...updates };
+    saveUsers(users);
+  }
+}
+
+export function deleteUser(id: string): void {
+  const users = getUsers();
+  const index = users.findIndex(u => u.id === id);
+  if (index !== -1) {
+    users[index] = { ...users[index], activo: false };
+    saveUsers(users);
+  }
 }
 
 // ==========================================

@@ -22,7 +22,7 @@ interface AuthContextType {
   turno: Turno | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
-  isPortero: boolean;
+  isEmpleado: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
   iniciarTurno: () => void;
@@ -79,8 +79,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setUser(foundUser);
       saveCurrentUser(foundUser);
 
-      // Si es portero, verificar si tiene un turno activo
-      if (foundUser.rol === 'portero') {
+      // Si es empleado, verificar si tiene un turno activo
+      if (foundUser.rol === 'empleado') {
         const activeTurno = getCurrentTurno();
         if (activeTurno && activeTurno.empleadoId === foundUser.id && !activeTurno.cerrado) {
           setTurno(activeTurno);
@@ -108,9 +108,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     saveCurrentTurno(null);
   };
 
-  // Iniciar turno (solo porteros)
+  // Iniciar turno (solo empleados)
   const iniciarTurno = () => {
-    if (!user || user.rol !== 'portero') {
+    if (!user || user.rol !== 'empleado') {
       return;
     }
 
@@ -140,7 +140,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     saveCurrentTurno(nuevoTurno);
   };
 
-  // Cerrar turno (solo porteros)
+  // Cerrar turno (solo empleados)
   const cerrarTurno = async () => {
     if (!turno || turno.cerrado) {
       return;
@@ -168,7 +168,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     turno,
     isAuthenticated: !!user,
     isAdmin: user?.rol === 'admin',
-    isPortero: user?.rol === 'portero',
+    isEmpleado: user?.rol === 'empleado',
     login,
     logout,
     iniciarTurno,

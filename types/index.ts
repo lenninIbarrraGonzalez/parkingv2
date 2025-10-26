@@ -2,7 +2,7 @@
 // TIPOS PRINCIPALES DE LA APLICACIÓN
 // ==========================================
 
-export type UserRole = 'admin' | 'portero';
+export type UserRole = 'admin' | 'empleado';
 
 export type VehicleCategory = 'carro' | 'moto' | 'bicicleta' | 'otro';
 

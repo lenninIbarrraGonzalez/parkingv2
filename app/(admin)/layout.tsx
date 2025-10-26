@@ -18,7 +18,7 @@ export default function AdminLayout({
     if (!isAuthenticated) {
       router.push('/login');
     } else if (!isAdmin) {
-      router.push('/portero/dashboard');
+      router.push('/empleado/dashboard');
     }
   }, [isAuthenticated, isAdmin, router]);
 
